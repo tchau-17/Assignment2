@@ -1,16 +1,18 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import path from "path";
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    alias: {
+      "@lib": path.resolve(__dirname, "lib"), // alias cho thư mục nằm cùng cấp
+    },
+  },
   build: {
-    // Cấu hình Build cho MERN stack
     manifest: true,
     rollupOptions: {
-      // Ensure index.html is used as the HTML entry so it is processed and
-      // rewritten to reference built assets in dist.
       input: "./index.html",
     },
   },
-})
+});

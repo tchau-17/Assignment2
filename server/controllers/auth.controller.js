@@ -17,10 +17,24 @@ const signin = async (req, res) => {
         _id: user._id,
         name: user.name,
         email: user.email,
+        role: user.role,
       },
     });
   } catch (err) {
     return res.status(401).json({ error: "Could not sign in" });
+  }
+};
+const signup = async (req, res) => {
+  try {
+    const user = new User(req.body);
+    await user.save(); // Lưu người dùng mới vào database
+    return res.status(200).json({
+      message: "Successfully signed up!",
+    });
+  } catch (err) {
+    return res.status(400).json({
+      error: "Could not signup: " + err.message, // Thông báo lỗi chi tiết
+    });
   }
 };
 const signout = (req, res) => {
@@ -43,4 +57,4 @@ const hasAuthorization = (req, res, next) => {
   }
   next();
 };
-export default { signin, signout, requireSignin, hasAuthorization };
+export default { signin, signout, requireSignin, hasAuthorization, signup };

@@ -17,21 +17,21 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.use(cookieParser());
 app.use(compress());
 app.use(helmet());
-app.use(cors());
+app.use(cors({
+    origin: 'http://localhost:5173',
+    credentials: true
+}));
 
-app.use("/", userRoutes);
-app.use("/", authRoutes);
-app.use("/", contactRoutes); // Contact
-app.use("/", projectRoutes); // Project
-app.use("/", educationRoutes); // Education
+app.use("/api/users", userRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/contacts", contactRoutes);
+app.use("/api/projects", projectRoutes);
+app.use("/api/education", educationRoutes);
 
-// --- 3. Xử lý Lỗi Cuối cùng ---
 app.use((err, req, res, next) => {
   if (err.name === "UnauthorizedError") {
-    // Lỗi JWT token
     res.status(401).json({ error: err.name + ": " + err.message });
   } else if (err) {
-    // Các lỗi khác
     res.status(400).json({ error: err.name + ": " + err.message });
     console.log(err);
   }

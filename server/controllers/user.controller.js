@@ -28,7 +28,7 @@ const userByID = async (req, res, next, id) => {
   try {
     let user = await User.findById(id);
     if (!user)
-      return res.status(400).json({
+      return res.status(404).json({
         error: "User not found",
       });
     req.profile = user;
@@ -72,4 +72,13 @@ const remove = async (req, res) => {
     });
   }
 };
-export default { create, userByID, read, list, remove, update };
+const isAdmin = (req, res, next) => {
+  constisAdmin = req.profile && req.profile.admin;
+  if (!isAdmin) {
+    returnres.status("403").json({
+      error: "userisnotanAdmin",
+    });
+  }
+  next();
+};
+export default { create, userByID, read, list, remove, update, isAdmin };
